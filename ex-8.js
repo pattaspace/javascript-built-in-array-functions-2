@@ -373,6 +373,49 @@ const bills = [
     },
 ];
 
-// Start coding here
 
-const totalPaidByLocation;
+/*
+exercise #1
+กำหนดให้ bills เก็บรายการสั่งซื้อสินค้าเป็น Array ที่มี Value เป็น Object ของแต่ละรายการสั่งซื้อ
+ซึ่งแต่ละ Object จะประกอบไปด้วย Property ดังนี้
+id คือ Property ที่มี Value เป็นรหัสประจำรายการสั่งซื้อชุดนั้น
+transactionDate คือ Property ที่มี Value เป็น String ที่เก็บข้อมูลวันที่ที่มีการชำระเงิน
+total คือ Property ที่มี Value เป็น Number ที่เก็บข้อมูลยอดชำระทั้งหมด
+location คือ Property ที่มี Value เป็น String ที่เก็บข้อมูลสถานที่ที่มีการชำระเงิน
+paymentType คือ Property ที่มี Value เป็น String ที่เก็บข้อมูลวิธีการชำระเงิน
+member คือ Property ที่มี Value เป็น Object ที่เก็บข้อมูลสมาชิก
+// end of exercise #1
+
+จาก Exercise #1 เจ้าของร้านอยากรู้ว่ายอดชำระทั้งหมดของแต่ละจังหวัดเป็นเท่าไหร่
+ให้เขียน Function สำหรับหายอดชำระทั้งหมดที่เกิดขึ้นในแต่ละ Location
+
+เมื่อโปรแกรมทำงานสำเร็จ ควรจะแสดงผลลัพธ์ทางหน้าจอแบบนี้
+
+Hint: 
+1.ใช้ .reduce() เพื่อรวมยอดชำระ (total) ให้ได้ผลลัพธ์เป็น Object ที่เก็บยอดรวมตามจังหวัด (location)
+2.เริ่มต้น .reduce() ด้วย Object ({}) เป็นค่าเริ่มต้น เพื่อสะสมยอดรวมในรูปแบบ Object
+3.ในแต่ละรอบของ .reduce() ให้เข้าถึง bill.location และ bill.total จาก Object แต่ละรายการ
+4.ตรวจสอบก่อนว่าใน accumulator (Object ที่ใช้สะสม) มี key ชื่อจังหวัดนั้นหรือยัง
+**ถ้ายังไม่มีให้กำหนดค่าเริ่มต้นเป็น 0
+5.จากนั้นให้บวกยอด bill.total เข้าไปกับยอดเดิมของจังหวัดนั้น
+*/
+
+
+// Start coding here
+const totalPaidByLocation = bills.reduce((acc, bill) => {
+  const location = bill.location;
+  const total = bill.total;
+
+  // ถ้ายังไม่มีจังหวัดนี้ใน accumulator กำหนดค่าเริ่มต้นเป็น 0
+  if (!acc[location]) {
+    acc[location] = 0;
+  }
+
+  // บวกยอด total เข้าไป
+  acc[location] += total;
+
+  return acc;
+}, {});
+
+// แสดงผลลัพธ์
+console.log(totalPaidByLocation);

@@ -373,5 +373,29 @@ const bills = [
   },
 ];
 
+
+/*
+จากข้อก่อนหน้า จะสังเกตเห็นว่าชื่อของสมาชิกจากรายการสั่งซื้อ มีชื่อที่ซํ้ากันอยู่
+ให้เขียนโปรแกรมที่สามารถนับจำนวนสมาชิกทั้งหมด โดยจะไม่นับชื่อที่ซ้ำกัน โดยใช้ Built-in Array Function
+เมื่อโปรแกรมทำงานสำเร็จ ควรจะแสดงผลลัพธ์ทางหน้าจอแบบนี้
+
+Hint : ใช้ .filter() เพื่อเลือกเฉพาะบิลที่มีข้อมูลสมาชิก bill.member !== null เหมือนในข้อก่อนหน้า
+ใช้ .map() เพื่อดึงชื่อสมาชิกจากแต่ละบิล bill.member.name มารวมกันเป็น Array ของชื่อ
+ใช้ .reduce() เพื่อวนดูชื่อใน Array แล้วเก็บเฉพาะชื่อที่ยังไม่เคยเจอมาก่อน โดยตรวจสอบด้วย accumulator.includes(name)
+เริ่มต้น accumulator ด้วย [] และใช้ .push() เพื่อเพิ่มชื่อใหม่เข้าไป 
+หลังจาก .reduce() จะได้ Array ที่มีชื่อสมาชิกไม่ซ้ำกัน สามารถหาจำนวนชื่อได้ด้วย .length
+*/
+
+
 // Start coding here
-const totalMembers;
+const uniqueMemberNames = bills
+  .filter(bill => bill.member !== null)
+  .map(bill => bill.member.name)
+  .reduce((accumulator, name) => {
+    if (!accumulator.includes(name)) {
+      accumulator.push(name);
+    }
+    return accumulator;
+  }, []);
+
+console.log("Unique Member Count :", uniqueMemberNames.length);

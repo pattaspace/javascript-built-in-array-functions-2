@@ -373,4 +373,15 @@ const bills = [
   },
 ];
 
+ /*
+ ให้หายอดชำระรวมทั้งหมดใน bills โดยใช้ Built-in Array Function
+ Hint: Function สำหรับ “รวมค่าทั้งหมดใน Array ให้เหลือค่าเดียว” คือ .reduce() 
+การเข้าถึงค่าใน Object ที่อยู่ภายใน Array สามารถใช้สัญลักษณ์จุด . เช่น bill.total โดย bill คือ element แต่ละตัวใน Array bills
+ทบทวนวิธีการใช้งาน Template Literal (${})
+ */
+
 // Start coding here
+const totalAmount = bills.reduce((acc, bill) => acc + bill.total, 0);
+
+console.log("Total Bill Transaction is:", totalAmount); 
+

@@ -373,5 +373,18 @@ const bills = [
   },
 ];
 
+/*จากข้อก่อนหน้านี้ ต่อมาเราต้องการเห็นเฉพาะชื่อสมาชิกจากรายการสั่งซื้อสินค้าทั้งหมด
+ให้เขียนโปรแกรมที่สามารถแสดงผลชื่อสมาชิกจากรายการสั่งซื้อสินค้าทั้งหมด โดยใช้ Built-in Array Function
+
+Hint: Function สำหรับ “แปลงค่าแต่ละตัวใน Array เป็นค่ารูปแบบใหม่” คือ map()
+เพื่อให้แน่ใจว่าไม่เกิด Error จากค่าที่ไม่มีสมาชิก ควรใช้ฟังก์ชันนี้ ต่อจากข้อก่อนหน้า ที่กรองเฉพาะรายการที่มีสมาชิกแล้ว bill.member !== null
+ในแต่ละ Element ของ Array bills เราสามารถเข้าถึงชื่อสมาชิกได้ด้วย bill.member.name
+สามารถนำ .filter() มาต่อกับ .map() ได้ เช่น bills.filter(...).map(...)
+
+*/
+
 // Start coding here
-const billMembers;
+const billsWithMembers = bills.filter(bill => bill.member !== null);
+const memberNames = billsWithMembers.map(bill => bill.member.name);
+
+console.log("Member Names:", memberNames);

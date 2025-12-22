@@ -373,6 +373,17 @@ const bills = [
   },
 ];
 
-// Start coding here
+/*
+จากข้อก่อนหน้านี้ จะสังเกตเห็นว่ารายการสั่งซื้อสินค้าบางรายการ จะไม่มีรายละเอียดสมาชิกเก็บไว้ ( มี Value เป็นnull )
+ให้เขียนโปรแกรมที่เลือกเฉพาะรายการสั่งซื้อสินค้าที่มีข้อมูลสมาชิกเท่านั้น โดยใช้ Built-in Array Function
 
-const newBills;
+Hint: 
+Function สำหรับกรองข้อมูลใน Array ของ JavaScript คือ filter()
+.filter() จะรับ Callback Function ที่ return เป็น true หรือ false เพื่อเลือกว่าจะเก็บ Element ไหนไว้ใน Array ใหม่
+ในแต่ละ Element (แต่ละบิล) เราสามารถตรวจสอบว่า member มีค่าเป็น null หรือไม่ ด้วยการเช็กเงื่อนไขแบบนี้: bill.member !== null
+*/
+
+// Start coding here
+const billsWithMembers = bills.filter(bill => bill.member !== null);
+console.log("Bills with member information:", billsWithMembers);  
+
