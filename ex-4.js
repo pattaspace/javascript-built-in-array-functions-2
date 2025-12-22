@@ -374,4 +374,12 @@ const bills = [
 ];
 
 // Start coding here
-const totalMembers;
+const totalMembers = (bills) => { const toatl = bills.filter((bills) => bills.member !== null).map((bills) => bills.member.name).reduce((arr, cur) => {
+    if (!arr.includes(cur)) arr.push(cur);
+    return arr; }, []).length
+  return `Unique Members Count: ${toatl}`
+} 
+
+  
+
+console.log(totalMembers(bills)) 

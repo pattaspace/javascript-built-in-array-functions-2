@@ -373,6 +373,17 @@ const bills = [
     },
 ];
 
-// Start coding here
+// Start coding here 
+//เปิดเฉลย
 
-const totalPaidByLocation;
+const totalPaidByLocation = bills.reduce((arr, cur) => {
+    const location = cur.location
+    const total = cur.total
+    if (!arr[location]) {
+        arr[location] = 0
+    }
+    arr[location] += total
+    return arr
+}, {}); 
+
+console.log(totalPaidByLocation)

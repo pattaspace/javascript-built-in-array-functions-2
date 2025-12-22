@@ -374,3 +374,11 @@ const bills = [
 ];
 
 // Start coding here
+// bills.map((n) => n.total)
+const totalPrice = (bills) => {
+  let result = 0
+  result = bills.map((n) => n.total).reduce((arr,cur) => arr + cur,0)
+  return `Total bill transaction is ${result};`
+}
+
+console.log(totalPrice(bills))
