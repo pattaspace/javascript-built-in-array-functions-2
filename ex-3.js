@@ -374,4 +374,29 @@ const bills = [
 ];
 
 // Start coding here
-const billMembers;
+
+// const memberNames = bills.filter(function (bill) {
+//    return bill.member !== null;
+//  })
+//  .map(function (bill) {
+//    return bill.member.name;
+//  });
+
+//console.log(memberNames);
+
+
+//const billMembers;
+
+let hasMember = function(bill) {
+  return bill.member !== null;
+}
+
+let getMemberName = function(bill) {
+  return bill.member.name;
+}
+
+const billsWithMember = bills.filter(hasMember);
+
+const memberNames = billsWithMember.map(getMemberName);
+
+console.log(memberNames);

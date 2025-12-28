@@ -373,6 +373,30 @@ const bills = [
     },
 ];
 
-// Start coding here
-
-const totalPaidByLocation;
+const totalPaidByLocation = bills.reduce((accumulator, bill) => {
+    // (ใช้ reduce เพื่อรวมข้อมูลทั้งหมดให้อยู่ใน Object เดียว)
+  
+    const location = bill.location;
+    // (ดึงชื่อจังหวัดจาก bill แต่ละรายการ)
+  
+    const total = bill.total;
+    // (ดึงยอดเงินของ bill แต่ละรายการ)
+  
+    if (!accumulator[location]) {
+      // (ตรวจสอบว่า accumulator มี key ของจังหวัดนี้อยู่แล้วหรือยัง)
+      // (ถ้ายังไม่มี จะเป็น undefined → ต้องสร้างก่อน)
+  
+      accumulator[location] = 0;
+      // (กำหนดยอดเริ่มต้นของจังหวัดนั้นเป็น 0)
+    }
+  
+    accumulator[location] += total;
+    // (นำยอด bill.total ไปบวกเพิ่มในจังหวัดนั้น)
+  
+    return accumulator;
+    // (ต้อง return accumulator ทุกครั้ง ไม่งั้น reduce จะพัง)
+  }, {});
+  // ({} คือค่าเริ่มต้นของ accumulator และเป็น Object เปล่า)
+  
+  console.log(totalPaidByLocation);
+  

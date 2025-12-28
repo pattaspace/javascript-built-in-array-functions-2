@@ -374,3 +374,9 @@ const bills = [
 ];
 
 // Start coding here
+
+let sumAllBills  = bills.reduce(function (accumulator, allbill){
+  return accumulator + allbill.total;
+}, 0);
+
+console.log("Total bill transaction is " + sumAllBills);

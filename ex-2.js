@@ -375,4 +375,16 @@ const bills = [
 
 // Start coding here
 
-const newBills;
+
+
+
+//let checkMember = function(memberNull) {return memberNull.member !== null;}
+
+//const newBills = bills.filter(checkMember);
+
+const newBills = bills.filter(function (memberNull) {
+  return memberNull.member !== null;
+});
+
+
+console.log(newBills);

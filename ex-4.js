@@ -374,4 +374,29 @@ const bills = [
 ];
 
 // Start coding here
-const totalMembers;
+let hasMember = function(bill) {
+  return bill.member !== null;
+}
+
+let getMemberName = function(bill) {
+  return bill.member.name;
+}
+
+let sameMemberName = function(bill ,samename){
+  if (!bill.includes(samename)) {
+    bill.push(samename);
+  }
+  return bill;
+}
+
+const billsWithMember = bills.filter(hasMember);
+
+const memberNames = billsWithMember.map(getMemberName);
+
+const sameMemberNameBill = memberNames.reduce(sameMemberName ,[]);
+
+const totalMembers = sameMemberNameBill.length;
+
+
+console.log(totalMembers ,sameMemberNameBill)
+console.log("Unique Members Count: " + totalMembers);
